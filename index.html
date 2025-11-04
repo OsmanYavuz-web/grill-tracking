@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JSGA Izgara Takip</title>
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="assets/css/bootstrap.min.css">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="assets/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header -->
+    <div class="header">
+        <div class="container-fluid">
+            <div class="row align-items-center">
+                <div class="col">
+                    <h1 class="app-title">
+                        <i class="bi bi-clipboard-check"></i>
+                        JSGA Izgara Takip
+                    </h1>
+                </div>
+                <div class="col-auto">
+                    <div class="header-report">
+                        <span class="header-report-item">
+                            <i class="bi bi-grid-3x3-gap"></i>
+                            <span>Toplam: <strong id="header-total">0</strong></span>
+                        </span>
+                        <span class="header-report-item">
+                            <i class="bi bi-x-circle"></i>
+                            <span>Kalan: <strong id="header-remaining">0</strong></span>
+                        </span>
+                        <span class="header-report-item">
+                            <i class="bi bi-check-circle"></i>
+                            <span>Satılan: <strong id="header-sold">0</strong></span>
+                        </span>
+                    </div>
+                </div>
+                <div class="col-auto">
+                    <button class="btn btn-outline-danger btn-md" onclick="clearAll()">
+                        <i class="bi bi-trash"></i>
+                        Sıfırla
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <div class="container-fluid">
+            <!-- Quick Add Section -->
+            <div class="quick-add-section">
+                <div class="section-header">
+                    <h3>Hızlı Ekle</h3>
+                    <button class="btn btn-outline-primary btn-sm" onclick="showAddItemModal()">
+                        <i class="bi bi-plus-circle"></i> Yeni Izgara Ekle
+                    </button>
+                </div>
+                <div class="row g-2" id="quick-add-items">
+                    <div class="col-md-3 col-sm-6">
+                        <div class="quick-add-item">
+                            <label>Tavuk Şiş</label>
+                            <div class="input-group input-group-sm">
+                                <input type="number" class="form-control" id="tavuk-sis" min="0" placeholder="0">
+                                <button class="btn btn-primary btn-sm" onclick="addItem('tavuk-sis', 'Tavuk Şiş')">
+                                    <i class="bi bi-plus"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3 col-sm-6">
+                        <div class="quick-add-item">
+                            <label>Tavuk Kanat</label>
+                            <div class="input-group input-group-sm">
+                                <input type="number" class="form-control" id="tavuk-kanat" min="0" placeholder="0">
+                                <button class="btn btn-primary btn-sm" onclick="addItem('tavuk-kanat', 'Tavuk Kanat')">
+                                    <i class="bi bi-plus"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3 col-sm-6">
+                        <div class="quick-add-item">
+                            <label>Adana Kebap</label>
+                            <div class="input-group input-group-sm">
+                                <input type="number" class="form-control" id="adana-kebap" min="0" placeholder="0">
+                                <button class="btn btn-primary btn-sm" onclick="addItem('adana-kebap', 'Adana Kebap')">
+                                    <i class="bi bi-plus"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3 col-sm-6">
+                        <div class="quick-add-item">
+                            <label>Kuzu Şiş</label>
+                            <div class="input-group input-group-sm">
+                                <input type="number" class="form-control" id="kuzu-sis" min="0" placeholder="0">
+                                <button class="btn btn-primary btn-sm" onclick="addItem('kuzu-sis', 'Kuzu Şiş')">
+                                    <i class="bi bi-plus"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Add Item Modal -->
+            <div class="modal fade" id="addItemModal" tabindex="-1">
+                <div class="modal-dialog">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h5 class="modal-title">Yeni Izgara Ekle</h5>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                        </div>
+                        <div class="modal-body">
+                            <div class="mb-3">
+                                <label for="newItemName" class="form-label">Izgara Adı</label>
+                                <input type="text" class="form-control" id="newItemName" placeholder="Örn: Dana Pirzola">
+                            </div>
+                            <div class="mb-3">
+                                <label for="newItemIcon" class="form-label">İkon</label>
+                                <select class="form-select" id="newItemIcon">
+                                    <option value="bi-fire">Kebap</option>
+                                    <option value="bi-star">Tavuk</option>
+                                    <option value="bi-heart">Favori</option>
+                                    <option value="bi-trophy">Özel</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">İptal</button>
+                            <button type="button" class="btn btn-primary" onclick="addNewItem()">Ekle</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+
+            <!-- Tracking Section -->
+            <div class="tracking-section">
+                <div id="items-container">
+                    <!-- Yemek öğeleri buraya eklenecek -->
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container-fluid">
+            <div class="footer-content">
+                <p>&copy; 2025 JSGA Izgara Takip Sistemi. (Osman Yavuz - 0541 737 35 32)</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="assets/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html> 
